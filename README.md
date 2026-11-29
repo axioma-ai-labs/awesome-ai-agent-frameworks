@@ -1,3 +1,7 @@
+<p align="center">
+	<img src="assets/banner.webp" alt="Red eyes watching small robots on test benches, the top three on a podium">
+</p>
+
 <h1 align="center">
 	⚡ Awesome AI Agent Frameworks ⚡
 </h1>
