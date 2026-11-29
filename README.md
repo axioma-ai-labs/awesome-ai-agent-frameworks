@@ -1,5 +1,5 @@
 <p align="center">
-	<img src="assets/banner.webp" alt="Red eyes watching small robots on test benches, the top three on a podium">
+	<img src="assets/robots.webp" alt="Friendly clay robots with medals on a sunny lawn under a red eyes balloon">
 </p>
 
 <h1 align="center">
