@@ -1,13 +1,7 @@
+# Awesome AI Agent Frameworks [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+
 <p align="center">
 	<img src="assets/robots.webp" alt="Awesome AI Agent Frameworks: friendly clay robots with medals on a sunny lawn under a red eyes balloon">
-</p>
-
-<h1 align="center">
-	⚡ Awesome AI Agent Frameworks ⚡
-</h1>
-
-<p align="center">
-	<a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
 </p>
 
 > Last updated: 2026-11-29
