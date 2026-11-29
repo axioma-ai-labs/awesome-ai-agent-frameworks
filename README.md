@@ -262,4 +262,15 @@ This part of the list is community-driven. These frameworks aren't ranked or rev
 
 ## Contributing
 
-Suggestions are welcome. Read the [contribution guidelines](CONTRIBUTING.md) first.
+Know a framework that should be here, or spotted a broken link? Here is how to submit it.
+
+**Suggest a framework**
+1. Check it against the [rules](CONTRIBUTING.md#1-check-that-the-framework-fits): an open-source or documented agent framework or SDK, maintained in the last 12 months, not a thin wrapper, and not listed yet.
+2. Add one row to the [Other frameworks to explore](#otherframeworks) table, in alphabetical order.
+3. Open a PR titled `Add <Name>` and fill in the checklist. One framework per PR.
+
+**Fix something**: open a PR or an issue with a link to the source, for example the new repo URL or the archive notice.
+
+The ranked list (1-7) is based on our own production use, so only maintainers edit it. AI agents may submit too, but must follow the [agent instructions](CONTRIBUTING.md#instructions-for-ai-agents). PRs that skip the checklist are closed without review.
+
+Full details are in the [contribution guidelines](CONTRIBUTING.md).
