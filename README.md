@@ -1,5 +1,5 @@
 <p align="center">
-	<img src="assets/robots.webp" alt="Friendly clay robots with medals on a sunny lawn under a red eyes balloon">
+	<img src="assets/robots.webp" alt="Awesome AI Agent Frameworks: friendly clay robots with medals on a sunny lawn under a red eyes balloon">
 </p>
 
 <h1 align="center">
