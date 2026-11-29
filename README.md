@@ -6,6 +6,8 @@
 
 > Last updated: 2026-11-29
 
+Maintained by the [NeuroAPI](https://neuroapi.neurobro.ai) team at [Neurobro](https://neurobro.ai). NeuroAPI plays by the same [rules](CONTRIBUTING.md) as every other entry, with no pinning and no special placement.
+
 ## Description
 This repository lists AI agent frameworks we've battle-tested or reviewed while building production systems for 40+ clients. The list is sorted by our preference. It covers real trade-offs, what each framework is good at, and when to reach for it. After the ranked list, a community table covers other frameworks worth exploring.
 
