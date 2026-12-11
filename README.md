@@ -253,6 +253,7 @@ This part of the list is community-driven. These frameworks aren't ranked or rev
 | [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/) | Python, C#, Go (preview) | Microsoft's agent framework and the successor to AutoGen and Semantic Kernel | Teams moving off AutoGen or Semantic Kernel |
 | [n8n](https://n8n.io/) | TypeScript | Fair-code workflow automation platform with AI features | Connecting APIs and automating business processes with little code |
 | [OpenHands](https://github.com/OpenHands/OpenHands) | Python, TypeScript | Open-source platform for running and automating AI coding agents, including its own, Claude Code and Codex | Automating software development tasks |
+| [PraisonAI](https://github.com/MervinPraison/PraisonAI) | Python, TypeScript | Framework for agents, agent teams and workflows, with memory, tools and local-model support | Agents that run on your own machines, including fully offline |
 | [Rig](https://github.com/0xPlaygrounds/rig) | Rust | Rust library for LLM apps and agents, which also ships a terminal coding agent | Rust services that need agents |
 | [smolagents](https://github.com/huggingface/smolagents) | Python | Hugging Face's small library where agents write their actions as Python code | Minimal agents on open or hosted models |
 | [Strands Agents](https://strandsagents.com/) | Python, TypeScript | Model-driven agent SDK that uses Amazon Bedrock by default and supports other providers | Agents on AWS, or on any supported model |
