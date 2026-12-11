@@ -1,16 +1,17 @@
-<h1 align="center">
-	⚡ Awesome AI Agent Frameworks ⚡
-</h1>
+# Awesome AI Agent Frameworks [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-> Last updated: 2025-09-22
+<p align="center">
+	<img src="assets/robots.webp" alt="Awesome AI Agent Frameworks: friendly clay robots with medals on a sunny lawn under a red eyes balloon">
+</p>
+
+> Last updated: 2026-11-29
+
+Maintained by the [NeuroAPI](https://neuroapi.neurobro.ai) team at [Neurobro](https://neurobro.ai). NeuroAPI plays by the same [rules](CONTRIBUTING.md) as every other entry, with no pinning and no special placement.
 
 ## Description
-This repository lists AI Agent Frameworks we’ve battle-tested and/or reviewed while building production-grade systems for 40+ clients. This list is sorted based on our preferability, focuses on real trade-offs, what each framework is **REALLY** good at, and when to reach for it. 
+This repository lists AI agent frameworks we've battle-tested or reviewed while building production systems for 40+ clients. The list is sorted by our preference. It covers real trade-offs, what each framework is good at, and when to reach for it. After the ranked list, a community table covers other frameworks worth exploring.
 
-Note: A longer, more detailed version of this list is available as an article [here](https://blog.axioma-ai.com/top-tier-ai-agent-frameworks-f84d40cfd4c7) 🙃
-
-
-## How we evaluate?
+## How we evaluate
 - Reliability: state management, retries, determinism, type safety
 - Ergonomics: DX, tooling, validation, tracing, testability, etc.
 - Deployment: ease of deployment, observability, failure recovery
@@ -26,225 +27,251 @@ Note: A longer, more detailed version of this list is available as an article [h
 5. [LangGraph](#langgraph)
 6. [AutoGen](#autogen)
 7. [Haystack Agents](#haystack)
-8. [Other Frameworks](#otherframeworks)
+8. [Other frameworks to explore](#otherframeworks)
+- [Contributing](#contributing)
 
 ---
 
-### 🥇 1. [Pydantic AI](https://ai.pydantic.dev/) <a name="pydantic"></a>
+### 🥇 1. [Pydantic AI](https://pydantic.dev/docs/ai/) <a name="pydantic"></a>
 
-Type-first AI agent framework with tools, validators, provider-agnostic (you can use different LLMs from different providers!), optional graph-style control, and first-class observability via Logfire — built around reliable structured (and unstructured) outputs.
+Type-first agent framework with tools, validators, and structured outputs. Provider-agnostic, with optional graph-style control and Logfire observability.
 
 **Key Facts**
-- Open Source: ✅ Yes
+- Open Source: Yes
 - Language: Python
 
-**Why we like it?** (from our production experience)
-- Type safety + validators = dramatically fewer runtime surprises and cleaner contracts between agents and tools
-- Logfire integration gives real-time traces, usage, and failure context that feel native—no duct tape dashboards
-- Shareable, controllable context primitives cut weeks of ad-hoc “memory/utils” code
-- Multi-LLM support that actually ships: OpenAI, Anthropic, Gemini, Groq, Mistral, Cohere, Ollama (we’ve mixed and matched)
-- FastAPI-inspired design—minimal, predictable, easy to onboard new engineers
-- Tool swapping/mocking is fast, which speeds up testing, troubleshooting, and vendor changes
-- Optional graph support when you need explicit plan → act → observe control without giving up the simple core
-- Modularity by default: small typed components that other devs can read, test, and fix
+**Why we like it** (from our production experience)
+- Type safety and validators mean fewer runtime surprises and cleaner contracts
+- Logfire gives real-time traces, usage, and failure context
+- Shared context primitives replace weeks of ad-hoc "memory/utils" code
+- Multi-LLM support that ships: OpenAI, Anthropic, Gemini, Groq, Mistral, Cohere, Ollama
+- FastAPI-inspired design: small, typed, easy to onboard
+- Fast tool swapping and mocking eases testing and vendor changes
+- Optional graph support for explicit plan, act, observe control
 
-**Where it shines?**
-- Production agents that transform/aggregate data or orchestrate many tools with strict output requirements
-- Multi-provider setups that need straightforward model swaps/fallbacks without rewriting orchestration
-- Teams that care about traceability and cost control (Logfire) for audits, regressions, and SLA debugging
+**Where it shines**
+- Production agents with many tools and strict output requirements
+- Multi-provider setups that need model swaps and fallbacks
+- Teams that need traceability and cost control
 
 **Takeaways**
-1. Treat your Pydantic models as the contract—design them before prompts and tools
-2. Start with a tight output schema + validators; add tools only after the contract stabilizes
-3. Keep tools/helper functions small, typed, and mockable; write unit tests against the models and tool I/O
-4. Turn on Logfire on day one to capture traces/tokens/failures—pays off immediately as you scale (we run 80+ tools in a multi-agent system)
-5. Use context primitives instead of custom “memory managers”; reach for the graph only when the flow truly needs explicit control
-
+1. Treat your Pydantic models as the contract, and design them before prompts and tools
+2. Start with a tight output schema; add tools once it is stable
+3. Keep tools small, typed, and mockable
+4. Turn on Logfire on day one (we run 80+ tools in a multi-agent system)
+5. Use context primitives instead of custom "memory managers"; add the graph only when needed
 
 ---
 
 ### 🥈 2. [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) <a name="openai-agents"></a>
 
-Lightweight, production-minded agent orchestration with a tiny set of primitives (Agents, Tools, Handoffs, Guardrails, Sessions), built-in tracing, and built-in tools (retrieval, web search, computer-use). Provider-agnostic by design.
+Lightweight agent orchestration with a few primitives (Agents, Tools, Handoffs, Guardrails, Sessions), built-in tracing, and built-in tools (retrieval, web search, computer use). Provider-agnostic by design.
 
 **Key Facts**
-- Open Source: ✅ Yes
-- Languages: Python, JS/TS
+- Open Source: Yes
+- Languages: Python, TypeScript
 
-**Why we like it?**
-- Small surface area yet expressive — we ship fast and keep orchestration readable as complexity grows
-- Handoffs and “agents-as-tools” make multi-agent designs practical without over-engineering
-- Built-in traces + usage metrics help us catch regressions early and control cost from day one
+**Why we like it**
+- Small surface area keeps orchestration readable
+- Handoffs and "agents as tools" make multi-agent designs practical
+- Built-in traces and usage metrics catch regressions and keep cost visible
 - Sessions remove boilerplate memory handling for multi-turn apps
-- Works great on OpenAI stack but stays provider-agnostic if we need to mix in other LLMs
+- Works best on the OpenAI stack, but other LLMs can be mixed in
 
-**Where it shines?**
-- Production apps that need clear observability/auditing with minimal framework overhead
-- Multi-agent workflows (planner → specialist → reviewer) where explicit handoffs improve SLAs
-- Assistants that need out-of-the-box web/doc search or computer-use without building custom tools
-- Realtime/voice agents that stream audio, tool calls, and state transitions cleanly
+**Where it shines**
+- Production apps that need observability with little overhead
+- Multi-agent workflows (planner → specialist → reviewer) with explicit handoffs
+- Assistants that need web search or computer use out of the box
+- Realtime/voice agents
 
 **Takeaways**
-1. Start with a single agent and 2–3 critical tools; enable tracing and add lightweight guardrails for inputs/outputs
-2. Use handoffs only when specialization is proven; prefer “agents as tools” for modular skills you can swap in/out
-3. Persist context with Sessions & enforce token budgets and log usage to keep costs predictable
-4. If you must be multi-provider, keep model config abstracted — the SDK allows it, but ofc they work better with the OpenAI stack
-
+1. Start with one agent and 2-3 critical tools; enable tracing and add light guardrails
+2. Use handoffs only once specialization is proven; prefer "agents as tools"
+3. Persist context with Sessions, and log usage against token budgets
+4. For multi-provider setups, keep model config abstracted
 
 ---
 
 ### 🏅 3. [CrewAI](https://github.com/crewAIInc/crewAI) <a name="crewai"></a>
 
-Role-based “crews” of agents that execute well-defined tasks with tools and memory. Two simple process modes (sequential or hierarchical with a manager) keep orchestration understandable while still enabling multi-agent collaboration.
+Role-based "crews" of agents that run defined tasks with tools and memory. Two process modes, sequential or hierarchical with a manager, keep orchestration simple.
 
 **Key Facts**
-- Open Source: ✅ Yes
+- Open Source: Yes
 - Language: Python
 
-**Why we like it?**
-- Fast mental model: Agents (roles) + Tasks (goals) + simple process = quick shipping without over-engineering
-- Multi-agent by default: “manager + specialists” maps cleanly to planner → doer → reviewer patterns
-- Solid tool ecosystem: the official tools cover real work (browsering, code exec, RAG-style lookups) so we prototype quickly
-- Pragmatic memory options: start with basic memory, opt into longer-term persistence when outcomes justify it
+**Why we like it**
+- Fast mental model: Agents (roles) + Tasks (goals) + a simple process
+- Multi-agent by default: "manager + specialists" maps to planner → doer → reviewer
+- Official tools cover browsing, search, and RAG-style lookups
+- One memory system with sensible defaults, tunable as needs grow
 
-**Where it shines?**
-- Product/research teams shipping practical assistants fast (researcher → analyst → writer)
-- Workflows that benefit from a lightweight manager delegating/ordering tasks (hierarchical mode)
-- Coding/analysis copilots that need an embedded Python sandbox (Code Interpreter) and web/data tools
+**Where it shines**
+- Practical assistants shipped fast (researcher → analyst → writer)
+- Workflows where a manager delegates tasks (hierarchical mode)
+- Coding and analysis assistants that run code in an external sandbox (E2B, Modal)
 
 **Watch-outs**
-- Less low-level control than graph/state-machine frameworks; complex recovery/checkpointing will be DIY
-- Hierarchical setups add indirection—great for complexity, but overkill for linear flows
-- Long-term memory persistence requires configuration (paths/providers); plan this early to avoid surprises later
+- Less low-level control than graph frameworks; checkpointing exists but needs setup
+- Hierarchical mode adds indirection and is overkill for linear flows
+- Memory needs configuration (embedder, storage), so plan it early
 
 **Takeaways**
-1. Start sequential with a 3-agent crew (researcher → analyst → writer) and crisp Task specs (objective, inputs, success criteria, expected output)
-2. Introduce a manager (hierarchical) only when the task graph truly branches or you need dynamic delegation
-3. Leverage the official tools first (browser, code interpreter, docs search); add custom tools only where they beat off-the-shelf ones
-4. Enable basic memory for context; adopt long-term/entity memory once you have a retention plan and storage path/provider locked in
+1. Start sequential with a 3-agent crew and clear Task specs (objective, inputs, success criteria, output)
+2. Add a manager only when the task graph branches or needs dynamic delegation
+3. Use the official tools first; add custom tools only where they beat them
+4. Enable memory with defaults first; tune scoring and storage once you have a retention plan
 
 ---
 
-The following list below is sorted by quality, ease of use, and production-readiness based on our experience. However, all the AI agent frameworks mentioned are just as impressive as the Top 3 and have the potential to reach the top as well!
+The list below is sorted by quality, ease of use, and production readiness in our experience. Every framework here could still reach the top.
 
 ---
 
-### 4. [LlamaIndex Agents](https://docs.llamaindex.ai/) <a name="llamaindex"></a>
+### 4. [LlamaIndex Agents](https://developers.llamaindex.ai/python/framework/) <a name="llamaindex"></a>
 
-Data-centric agents built on top of strong RAG primitives. You get clean agent abstractions (FunctionAgent / ReAct-style), a robust Tool system, memory, and an ecosystem of connectors via LlamaHub. For heavier workflows, LlamaIndex adds event-driven “Workflows”, plus managed services like LlamaCloud and LlamaParse for high-fidelity document parsing and ingestion
+Data-centric agents built on RAG primitives: FunctionAgent and ReAct-style agents, typed Tools, memory, and LlamaHub connectors. Event-driven Workflows cover heavier flows, and LlamaParse handles document parsing, extraction, and ingestion.
 
 **Key Facts**
-- Open Source: ✅ Yes (MIT)
-- Languages: Python, TS
-- Building blocks: Agents (FunctionAgent/ReAct), Tools & ToolSpecs, Memory, Query Engines/Retrievers, Workflows, Observability; optional LlamaCloud and LlamaParse
+- Open Source: Yes (MIT)
+- Language: Python (the TypeScript version is archived)
 
-**Why we like it?**
-- Good data connectors + loaders via LlamaHub; Good to wire enterprise sources fast without custom glue
-- Clean upgrade path: start with a RAG app (indexes, retrievers), then wrap it in an agent as the use case matures
-- Tools are first-class (and typed), so agents can call query engines, functions, or external APIs in a predictable way
-- Workflows cover the “agentic but reproducible” gap—great for multi-step plans, routing, and custom orchestration
+**Why we like it**
+- LlamaHub connectors wire enterprise sources without custom glue
+- Clean upgrade path: start with a RAG app, then wrap it in an agent
+- Typed Tools let agents call query engines and APIs predictably
+- Workflows fill the "agentic but reproducible" gap for multi-step plans and routing
 
+**Where it shines**
+- Knowledge assistants over mixed corpora (reports, SOPs, tech docs)
+- Multi-document agents that plan, rerank, and call specialized tools
+- Document workflows that combine parsing, retrieval, and orchestration
 
-**Where it shines?**
-- Knowledge assistants over heterogeneous corpora where retrieval quality, routing, and synthesis matter (reports, SOPs, tech docs)
-- Multi-document agents that plan, rerank, and call specialized tools for doc-specific questions
-- End-to-end “agentic document workflows” that combine parsing, retrieval, structured outputs, and orchestration for knowledge work
+**Takeaways**
+1. Build your index and retriever, and test retrieval in isolation (small gold set + evals)
+2. Expose 2-3 high-value Tools with narrow, typed I/O
+3. For messy docs (tables, figures, scans), add LlamaParse before tuning prompts
+4. For branching or multi-stage jobs, move the core into a Workflow and keep the agent as the front door
 
-**Good starting point**
-1. Build your index + retriever and validate retrieval quality in isolation (small gold set + evals)
-2. Expose 2–3 high-value Tools (query engine, web/doc fetch, domain API). Keep tool I/O narrow and typed
-3. If docs are messy (tables, figures, scans), introduce LlamaParse to improve chunk fidelity before tuning prompts
-4. For branching plans or multi-stage jobs, move the core into a Workflow and keep the agent as the front-door
+**Watch-outs**
+- The company now focuses on LlamaParse; the framework still ships releases, but less often
 
 ---
 
 ### 5. [LangGraph](https://github.com/langchain-ai/langgraph) <a name="langgraph"></a>
 
-Graph/state-machine approach for building stateful, recoverable agent loops with optional checkpointing and persistence. Great when auditability matter more than “auto” magic. Quite heavy!
+Graph and state-machine framework for stateful, recoverable agent loops, with optional checkpointing. Best when auditability matters more than "auto" magic. Quite heavy.
 
 **Key Facts**
-- Open Source: ✅ Yes
-- Languages: Python, JS/TS
+- Open Source: Yes
+- Languages: Python, TypeScript
 
-**Why we like it?** 
-- Precise control over tool-use loops, branching, and backoff/retry strategies
-- Checkpoint + resume for long-running tasks and robust failure recovery
-- Clean separation of nodes keeps complex flows readable and testable
+**Why we like it**
+- Precise control over tool-use loops, branching, and retries
+- Checkpoint and resume for long-running tasks and failure recovery
+- Separate nodes keep complex flows readable and testable
 
-**Where it shines?**
+**Where it shines**
 - Regulated or high-SLA workflows that need traceability and resumability
-- Multi-step retrieval/decision pipelines (plan → act → observe) with human approval gates
+- Multi-step decision pipelines (plan → act → observe) with human approval gates
 
 **Watch-outs**
 - Memory semantics are nontrivial
-- Often version shifts introduce notable API changes (plan migrations intentionally!)
-- Heavy multi-agent abstractions (very difficult to keep up)
-
+- Prebuilt helpers get deprecated (e.g. create_react_agent), so plan migrations
+- Heavy multi-agent abstractions are hard to keep up with
 
 ---
 
 ### 6. [AutoGen](https://microsoft.github.io/autogen/) <a name="autogen"></a>
 
-Event-driven multi-agent framework where agents (human, assistant, tool, evaluator) converse, collaborate, and call tools. Includes patterns like GroupChat and a visual Studio for orchestration and inspection.
+Event-driven multi-agent framework where agents (human, assistant, tool, evaluator) converse and call tools. Includes GroupChat patterns and a visual Studio for orchestration and inspection.
 
 **Key Facts**
-- Open Source: ✅ Yes
-- Primary Language: Python (with a .NET variant available)
-- Core concepts: AgentChat APIs (`ConversableAgent`, `AssistantAgent`, `UserProxyAgent`), GroupChat with a `GroupChatManager`, tool/function calling, optional code execution via the user proxy agent
+- Open Source: Yes
+- Primary Language: Python (with a .NET variant)
 
-**Why we like it?**
-- Rich multi-agent patterns out of the box (planner/solver/reviewer, debate, supervisor) without re-implementing orchestration
-- Studio trims debugging time by making agent interactions observable and tweakable
-- Easy to add human-in-the-loop checkpoints exactly where decisions matter (e.g., before execution or external calls)
-- “Agents as chat participants” is a mental model that scales from two roles to larger teams cleanly
+**Why we like it**
+- Multi-agent patterns out of the box (planner/solver/reviewer, debate, supervisor)
+- Studio makes agent interactions observable and tweakable
+- Easy human-in-the-loop checkpoints before execution or external calls
+- "Agents as chat participants" scales from two roles to larger teams
 
-**Where it shines?**
-- Research & prototyping of collaborative behaviors and role specialization
-- Complex tasks that benefit from peer-review or committee-style decision making
-- Teams that want a GUI (Studio) to wire skills/tools and iterate quickly with stakeholders
+**Where it shines**
+- Research and prototyping of collaborative agent behavior
+- Tasks that benefit from peer review or committee-style decisions
+- Teams that want a GUI (Studio) to iterate with stakeholders
 
 **Watch-outs**
-- Heavier footprint vs. minimal SDKs; expect more moving parts and some learning curve
-- Often version shifts introduce notable API changes (plan migrations intentionally!)
+- Heavier than minimal SDKs, with a learning curve
+- Microsoft has archived the repository (no bug or security fixes). The successor is [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/)
 
 ---
 
 ### 7. [Haystack Agents](https://docs.haystack.deepset.ai/) <a name="haystack"></a>
 
+Pipeline framework for RAG and agents, with an Agent component that calls tools until an exit condition is met.
+
 **Key Facts**
-- Open Source: ✅ Yes
+- Open Source: Yes
 - Language: Python
 
-**Why we like it?**
-- Mature retrieval/search stack and clean integration between RAG components and the agent loop
-- “Exit conditions” make agent behavior predictable—great for SLAs and cost control
-- Strong production story: tracing, logging, and cloud-native deployment paths are documented
+**Why we like it**
+- Mature retrieval and search stack that fits the agent loop
+- "Exit conditions" make agent behavior predictable, for SLAs and cost control
+- Documented production path: tracing, logging, and cloud-native deployment
 
-**Where it shines?**
-- Enterprise RAG with observability and on-prem/cloud portability (vector stores, retrievers, rankers, tools)
+**Where it shines**
+- Enterprise RAG with observability and on-prem or cloud portability
 
-**Watch-outs:**
-- Can be verbose - start with a small set of components and add conditional routing only when needed (agentic pipelines)
+**Watch-outs**
+- Verbose: start small and add conditional routing only when needed
 - Quite difficult to maintain
-- Very easy to over-engineer and hard to read if you add too many nodes early
-
+- Easy to over-engineer when you add too many nodes early
 
 ---
 
-### 8. Other Frameworks <a name="otherframeworks"></a>
+### 8. Other frameworks to explore <a name="otherframeworks"></a>
 
-The frameworks below were **NEVER** tested by us, but they've been on our radar and timeline quite often, so maybe you can check them out first :)
+This part of the list is community-driven. These frameworks aren't ranked or reviewed in depth here, but they come up often and are worth a look. Anyone can add one through the [contribution guidelines](CONTRIBUTING.md).
 
-- [PraisonAI](https://github.com/MervinPraison/PraisonAI) — Fastest multi-agent framework (3.77μs instantiation), 100+ LLM support via LiteLLM, MCP Protocol integration, agentic workflows (route/parallel/loop/repeat), built-in memory, self-reflection, and both Python & JavaScript SDKs. Production-ready with simple 2-line agent creation.
-- [AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) — Classic autonomous agent project; great for experiments and understanding long-running loops. Ideal for self-contained tasks like market research, but watch for potential API cost overruns.
-- [MetaGPT](https://github.com/FoundationAgents/MetaGPT) — Multi-agent "company-as-code" pattern with research-friendly team roles (PM/Eng/QA). Excels in simulating collaborative workflows for prototyping complex systems.
-- [Camel-AI](https://github.com/camel-ai/camel) — Role-playing agents with conversation curricula for cooperative task-solving. Strong for research-driven scenarios requiring structured multi-agent interactions.
-- [OpenHands](https://github.com/All-Hands-AI/OpenHands) — Computer-use/desktop-control agents for browser and OS actions. Perfect for grounded tasks like automating desktop workflows or testing UI interactions.
-- [AgentScope](https://github.com/agentscope-ai/agentscope) — Alibaba’s framework for building and evaluating scalable multi-agent systems. Suited for large-scale, enterprise-grade applications with robust evaluation needs.
-- [LangChain](https://www.langchain.com/) — Modular framework for building LLM applications with chains, tools, and agents. Shines in rapid prototyping and integrations; our go-to for 50+ client projects needing flexible data pipelines.
-- [AgentFlow](https://github.com/lebrunel/agentflow) — Low-code framework using Markdown and natural language for AI-powered workflows. Simplifies agent creation for quick automation; ideal for non-technical teams.
-- [Atomic Agents](https://github.com/BrainBlend-AI/atomic-agents) — Lightweight, modular framework for building agentic AI pipelines with atomic components. Great for developers prioritizing simplicity and composability in smaller projects.
-- [PromptFlow](https://github.com/microsoft/promptflow) — Microsoft’s tool for developing and evaluating LLM-based flows. Excels in structured prompt engineering and testing for enterprise-grade applications.
-- [n8n](https://n8n.io/) — Workflow automation platform with AI capabilities for integrating agent-like tasks. Perfect for connecting APIs and automating business processes with minimal coding.
-- [OpenAgents](https://github.com/xlang-ai/OpenAgents) — Open platform for hosting and using language agents in real-world scenarios. Strong for community-driven, extensible agent deployments.
-- [Lindy](https://www.lindy.ai/) — AI agent platform for creating and managing business agents with simple prompts. Ideal for startups needing quick, user-friendly automation solutions.
+| Framework | Language | What it is | Good for |
+| --- | --- | --- | --- |
+| [AgentScope](https://github.com/agentscope-ai/agentscope) | Python, Java | Framework for building and running agents and multi-agent apps you can trace and inspect | Large multi-agent apps that need evaluation |
+| [Agno](https://github.com/agno-agi/agno) | Python | Agent platform with an SDK for agents, teams and workflows, and AgentOS to run them as services | Agents and their runtime in one project |
+| [Atomic Agents](https://github.com/Eigenwise/atomic-agents) | Python | Lightweight framework that builds agent pipelines from small, atomic components | Smaller projects that value simplicity |
+| [AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) | Python | Agent platform with a visual builder, hosted or self-hosted, plus the original agent as AutoGPT Classic | Automating tasks with low-code agent workflows; watch API costs |
+| [Camel-AI](https://github.com/camel-ai/camel) | Python | Multi-agent framework with role-playing agents, data generation and simulation | Research on structured multi-agent interaction |
+| [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview) | Python, TypeScript | Anthropic's SDK that runs the Claude Code agent loop, with built-in tools, permissions and sessions | Agents built on Claude |
+| [DSPy](https://github.com/stanfordnlp/dspy) | Python | Framework for programming language models in code, with prompt and weight optimizers and agent modules such as ReAct | Pipelines tuned with data instead of hand-written prompts |
+| [Google ADK](https://adk.dev/) | Python, TypeScript, Java, Go, Kotlin | Google's code-first toolkit for building, evaluating and deploying agents | Gemini-first agents that can still switch models |
+| [LangChain](https://www.langchain.com/) | Python, TypeScript | Modular framework for LLM apps with chains, tools and agents | Rapid prototyping and wide integrations |
+| [LangChain4j](https://github.com/langchain4j/langchain4j) | Java | Java library for LLM apps, from model calls to agents and RAG | Teams on the JVM |
+| [Letta](https://github.com/letta-ai/letta-code) | TypeScript | Stateful agent harness with long-term memory, formerly MemGPT | Agents that keep memory across sessions |
+| [Lindy](https://www.lindy.ai/) | Hosted | Closed-source platform for building business agents from prompts | Startups that want no-code automation |
+| [Mastra](https://github.com/mastra-ai/mastra) | TypeScript | Framework for agents and workflows, with built-in evals and observability | Agents inside a Node or Next.js app |
+| [MetaGPT](https://github.com/FoundationAgents/MetaGPT) | Python | Multi-agent "company-as-code" framework with team roles (PM, engineer, QA) | Prototyping collaborative workflows |
+| [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/) | Python, C#, Go (preview) | Microsoft's agent framework and the successor to AutoGen and Semantic Kernel | Teams moving off AutoGen or Semantic Kernel |
+| [n8n](https://n8n.io/) | TypeScript | Fair-code workflow automation platform with AI features | Connecting APIs and automating business processes with little code |
+| [OpenHands](https://github.com/OpenHands/OpenHands) | Python, TypeScript | Open-source platform for running and automating AI coding agents, including its own, Claude Code and Codex | Automating software development tasks |
+| [PraisonAI](https://github.com/MervinPraison/PraisonAI) | Python, TypeScript | Framework for agents, agent teams and workflows, with memory, tools and local-model support | Agents that run on your own machines, including fully offline |
+| [Rig](https://github.com/0xPlaygrounds/rig) | Rust | Rust library for LLM apps and agents, which also ships a terminal coding agent | Rust services that need agents |
+| [smolagents](https://github.com/huggingface/smolagents) | Python | Hugging Face's small library where agents write their actions as Python code | Minimal agents on open or hosted models |
+| [Strands Agents](https://strandsagents.com/) | Python, TypeScript | Model-driven agent SDK that uses Amazon Bedrock by default and supports other providers | Agents on AWS, or on any supported model |
+| [Vercel AI SDK](https://ai-sdk.dev/docs) | TypeScript | Provider-agnostic toolkit for AI apps and agents in Next.js, React, Svelte, Vue and more | Agents inside web apps |
+
+---
+
+## Contributing
+
+Know a framework that should be here, or spotted a broken link? Here is how to submit it.
+
+**Suggest a framework**
+1. Check it against the [rules](CONTRIBUTING.md#1-check-that-the-framework-fits): an open-source or documented agent framework or SDK, maintained in the last 12 months, not a thin wrapper, and not listed yet.
+2. Add one row to the [Other frameworks to explore](#otherframeworks) table, in alphabetical order.
+3. Open a PR titled `Add <Name>` and fill in the checklist. One framework per PR.
+
+**Fix something**: open a PR or an issue with a link to the source, for example the new repo URL or the archive notice.
+
+The ranked list (1-7) is based on our own production use, so only maintainers edit it. AI agents may submit too, but must follow the [agent instructions](CONTRIBUTING.md#instructions-for-ai-agents). PRs that skip the checklist are closed without review.
+
+Full details are in the [contribution guidelines](CONTRIBUTING.md).
