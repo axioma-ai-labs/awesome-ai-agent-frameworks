@@ -237,7 +237,6 @@ This part of the list is community-driven. These frameworks aren't ranked or rev
 | Framework | Language | What it is | Good for |
 | --- | --- | --- | --- |
 | [AgentScope](https://github.com/agentscope-ai/agentscope) | Python, Java | Framework for building and running agents and multi-agent apps you can trace and inspect | Large multi-agent apps that need evaluation |
-
 | [AgentVault](https://github.com/ofraMesseJ/AgentVault) | Python | Open-source AI agent runtime with 9 built-in sandboxed tools, WebSocket gateway, Docker support, and multi-model or Ollama routing | Self-hosted agents that need local shell, browser, and model routing control |
 | [Agno](https://github.com/agno-agi/agno) | Python | Agent platform with an SDK for agents, teams and workflows, and AgentOS to run them as services | Agents and their runtime in one project |
 | [Atomic Agents](https://github.com/Eigenwise/atomic-agents) | Python | Lightweight framework that builds agent pipelines from small, atomic components | Smaller projects that value simplicity |
