@@ -258,6 +258,7 @@ This part of the list is community-driven. These frameworks aren't ranked or rev
 | [smolagents](https://github.com/huggingface/smolagents) | Python | Hugging Face's small library where agents write their actions as Python code | Minimal agents on open or hosted models |
 | [Strands Agents](https://strandsagents.com/) | Python, TypeScript | Model-driven agent SDK that uses Amazon Bedrock by default and supports other providers | Agents on AWS, or on any supported model |
 | [Vercel AI SDK](https://ai-sdk.dev/docs) | TypeScript | Provider-agnostic toolkit for AI apps and agents in Next.js, React, Svelte, Vue and more | Agents inside web apps |
+| [ZAL](https://github.com/ZerologCH/zal) | ZAL, Rust | Statically typed agent language and Rust VM (early-stage; BSL 1.1 source-available, Apache 2.0 after 4 years) with compile-time capabilities, budgets and sealed secrets | Agents needing compile-time capability checks and append-only JSONL logs |
 
 ---
 
